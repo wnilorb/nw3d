@@ -6,15 +6,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050914">
   <meta name="description" content="NicWill Lab 3D — peças, presentes e ideias extraordinárias feitas em impressão 3D.">
+  <link rel="canonical" href="https://wnilorb.github.io/nw3d/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NicWill Lab 3D">
+  <meta property="og:title" content="NicWill Lab 3D — ideias em outra dimensão">
+  <meta property="og:description" content="Peças, presentes e criações personalizadas feitas em impressão 3D. Explore o catálogo NicWill Lab 3D.">
+  <meta property="og:url" content="https://wnilorb.github.io/nw3d/">
+  <meta property="og:image" content="https://wnilorb.github.io/nw3d/assets/logo.jpg">
+  <meta property="og:image:alt" content="Logo NicWill Lab 3D">
+  <meta property="og:image:width" content="580">
+  <meta property="og:image:height" content="326">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NicWill Lab 3D — ideias em outra dimensão">
+  <meta name="twitter:description" content="Peças, presentes e criações personalizadas feitas em impressão 3D.">
+  <meta name="twitter:image" content="https://wnilorb.github.io/nw3d/assets/logo.jpg">
   <title>NicWill Lab 3D — ideias em outra dimensão</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/catalog.css">
-  <link rel="stylesheet" href="css/inventory.css">
-  <link rel="stylesheet" href="css/brand.css?v=20261201.1">
+  <link rel="stylesheet" href="css/catalog.css?v=20261201.2">
+  <link rel="stylesheet" href="css/inventory.css?v=20261201.2">
+  <link rel="stylesheet" href="css/brand.css?v=20261201.2">
 </head>
 <body>
   <div class="announcement"><span>NICWILL LAB 3D <i aria-hidden="true">✳</i></span><span>IMPRESSÃO 3D · DESIGN SEM LIMITES · CADA CAMADA CONTA</span></div>
@@ -35,7 +49,7 @@
         <div class="hero-note"><span class="note-stars">✳</span><span>IMPRESSO COM PRECISÃO<br><b>CRIADO PARA SAIR DO COMUM</b></span></div>
       </div>
       <div class="hero-art hero-product-art" aria-label="Produto em destaque: Rena natalina Tricô">
-        <img src="assets/products/produto-mw8c5h9o-amf5x5-6788353a1835598cb5456564.jpg" alt="Rena natalina Tricô impressa em 3D, decorada para o Natal" class="hero-vase">
+        <img src="assets/products/produto-mw8c5h9o-amf5x5-6788353a1835598cb5456564.jpg" alt="Rena natalina Tricô impressa em 3D, decorada para o Natal" class="hero-vase" width="900" height="900">
         <span class="hero-feature-pill">EDIÇÃO NATALINA</span>
         <span class="hero-feature-caption">RENA NATALINA TRICÔ</span>
         <a class="hero-feature-link" href="?categoria=Natalino#catalogo">VER A COLEÇÃO DE NATAL <span aria-hidden="true">↗</span></a>
@@ -76,7 +90,7 @@
     <div class="drawer-header"><div><p class="eyebrow">SEU PEDIDO</p><h2>Sua sacola <span id="drawer-count">(0)</span></h2></div><button class="icon-button" id="close-cart" aria-label="Fechar sacola">×</button></div>
     <div class="cart-lines" id="cart-lines"></div>
     <div class="cart-empty" id="cart-empty"><span>▱</span><h3>Sua sacola está vazia</h3><p>Encontre suas peças favoritas para começar.</p><button class="text-button" id="continue-shopping">Ver catálogo</button></div>
-    <div class="drawer-footer" id="drawer-footer" hidden><div class="cart-total"><span>Subtotal estimado</span><strong id="cart-total">R$ 0,00</strong></div><p>O valor final e o prazo serão confirmados pelo WhatsApp.</p><button class="button button-dark checkout-button" id="open-checkout">Finalizar pedido <span>↗</span></button></div>
+    <div class="drawer-footer" id="drawer-footer" hidden><div class="cart-total"><span>Subtotal estimado</span><strong id="cart-total">R$ 0,00</strong></div><p id="wholesale-cart-note" class="wholesale-cart-note" hidden role="status" aria-live="polite">Com 11 ou mais peças, lojistas e atacadistas podem consultar a condição de 30% no WhatsApp. O subtotal não calcula o desconto.</p><p>O valor final e o prazo serão confirmados pelo WhatsApp.</p><button class="button button-dark checkout-button" id="open-checkout">Finalizar pedido <span>↗</span></button></div>
   </aside>
 
   <dialog class="checkout-dialog" id="checkout-dialog">
@@ -101,6 +115,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="js/config.js"></script><script src="js/inventory.js?v=20261108.1"></script><script src="js/app.js?v=20261201.1"></script>
+  <script src="js/config.js"></script><script src="js/inventory.js?v=20261201.2"></script><script src="js/app.js?v=20261201.2"></script>
 </body>
 </html>

@@ -39,7 +39,8 @@
     const ordered = window.NicWillInventory?.orderedActiveCategories(state.categories, state.products) || [...new Set(active.map(item => item.category))];
     const canonical = new Map(ordered.map(category => [window.NicWillInventory?.categoryKey(category) || category.toLocaleLowerCase('pt-BR'), category]));
     state.products = state.products.map(product => {
-      const category = canonical.get(window.NicWillInventory?.categoryKey(product.category) || String(product.category || '').toLocaleLowerCase('pt-BR'));
+      const normalizedName = window.NicWillInventory?.normalizeCategoryName(product.category) || product.category;
+      const category = canonical.get(window.NicWillInventory?.categoryKey(normalizedName) || String(normalizedName || '').toLocaleLowerCase('pt-BR'));
       return category && category !== product.category ? { ...product, category } : product;
     });
     const categories = ['Todos', ...ordered];
@@ -140,6 +141,7 @@
     const totalLabel = `${money(total)}${items.some(item => !Number(item.product.price)) ? ' + sob consulta' : ''}`;
     $('#cart-count').textContent = count;
     $('#drawer-count').textContent = `(${count})`;
+    $('#wholesale-cart-note').hidden = !window.NicWillInventory?.isWholesaleEligible(count);
     $('#cart-lines').innerHTML = items.map(({ product, quantity }) => `<article class="cart-line"><img src="${escapeHTML(imagesFor(product)[0])}" alt="" onerror="this.onerror=null;this.src='assets/print-vase.svg'"><div><h3>${escapeHTML(product.name)}</h3><span class="cart-line-price">${priceLabel(product.price)}</span><p class="product-availability" data-availability="${escapeHTML(availabilityFor(product).status || 'check')}">${escapeHTML(availabilityText(product))}</p><div class="cart-line-actions"><div class="qty-control"><button data-qty="${escapeHTML(product.id)}" data-delta="-1" aria-label="Diminuir">−</button><span>${quantity}</span><button data-qty="${escapeHTML(product.id)}" data-delta="1" aria-label="Aumentar">+</button></div><button class="remove-line" data-remove="${escapeHTML(product.id)}">Remover</button></div></div><strong class="cart-line-price">${priceLabel(Number(product.price) * quantity)}</strong></article>`).join('');
     $('#checkout-lines').innerHTML = items.map(({ product, quantity }) => `<div class="checkout-line"><img src="${escapeHTML(imagesFor(product)[0])}" alt="" onerror="this.onerror=null;this.src='assets/print-vase.svg'"><span>${quantity} × ${escapeHTML(product.name)}</span><strong>${priceLabel(Number(product.price) * quantity)}</strong></div>`).join('');
     $('#cart-empty').hidden = count > 0;
@@ -215,8 +217,7 @@
       } catch (error) { /* Categorias dos próprios produtos continuam como fallback. */ }
       const requestedCategory = new URLSearchParams(window.location.search).get('categoria');
       if (requestedCategory) {
-        const requestedKey = window.NicWillInventory?.categoryKey(requestedCategory) || requestedCategory.toLocaleLowerCase('pt-BR');
-        const matchingCategory = state.categories.find(category => (window.NicWillInventory?.categoryKey(category) || category.toLocaleLowerCase('pt-BR')) === requestedKey);
+        const matchingCategory = window.NicWillInventory?.resolveRequestedCategory(requestedCategory, state.categories, state.products);
         if (matchingCategory) state.category = matchingCategory;
       }
       renderCategories(); renderProducts(); renderCart();

@@ -15,22 +15,37 @@
     return String(value || '').trim().replace(/\s+/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
   }
 
+  function normalizeCategoryName(value) {
+    const name = String(value || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    return categoryKey(name) === 'escoler' ? 'Escolar' : name;
+  }
+
   function normalizeCategories(values) {
     const categories = new Map();
     for (const value of Array.isArray(values) ? values : []) {
-      const name = String(value || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+      const name = normalizeCategoryName(value);
       const key = categoryKey(name);
       if (key && !categories.has(key)) categories.set(key, name);
     }
     return [...categories.values()];
   }
 
+  function resolveRequestedCategory(requested, categories, products) {
+    const key = categoryKey(normalizeCategoryName(requested));
+    if (!key) return null;
+    const productCategories = (Array.isArray(products) ? products : [])
+      .filter(product => product && product.active !== false)
+      .map(product => product.category);
+    return normalizeCategories([...(Array.isArray(categories) ? categories : []), ...productCategories])
+      .find(category => categoryKey(category) === key) || null;
+  }
+
   function orderedActiveCategories(categories, products) {
-    const active = (products || []).filter(product => product && product.active !== false && product.category).map(product => product.category);
+    const active = (products || []).filter(product => product && product.active !== false && product.category).map(product => normalizeCategoryName(product.category));
     const activeKeys = new Set(active.map(categoryKey));
     const ordered = [];
     const included = new Set();
-    for (const category of Array.isArray(categories) ? categories : []) {
+    for (const category of normalizeCategories(categories)) {
       const key = categoryKey(category);
       if (activeKeys.has(key) && !included.has(key)) { included.add(key); ordered.push(category); }
     }
@@ -316,5 +331,9 @@
     return 'Consulte a disponibilidade pelo WhatsApp';
   }
 
-  return { categoryKey, normalizeCategories, orderedActiveCategories, mergePublishedProducts, parseBRLCents, formatBRLInput, youtubeVideoId, youtubeEmbedUrl, parseCart, hasStockHistory, validateBook, summarize, record, validatePartnerLedger, partnerSummary, recordPartnerReceipt, availability, describe };
+  function isWholesaleEligible(quantity) {
+    return Number.isSafeInteger(quantity) && quantity > 10;
+  }
+
+  return { categoryKey, normalizeCategoryName, normalizeCategories, resolveRequestedCategory, orderedActiveCategories, mergePublishedProducts, parseBRLCents, formatBRLInput, youtubeVideoId, youtubeEmbedUrl, parseCart, hasStockHistory, validateBook, summarize, record, validatePartnerLedger, partnerSummary, recordPartnerReceipt, availability, describe, isWholesaleEligible };
 });

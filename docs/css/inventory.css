@@ -3,7 +3,7 @@
 .product-availability[data-availability="in-stock"]::before{background:#538b61;box-shadow:0 0 0 3px #538b611c}
 .product-availability[data-availability="made-to-order"]::before{background:var(--orange)}
 .product-availability[data-availability="check"]::before{background:#a1a49a}
-.cart-line .product-availability{font-size:9px;margin-top:4px;font-weight:500}
+.cart-line .product-availability{font-size:11px;margin-top:4px;font-weight:500}
 .detail-copy .product-availability{margin:12px 0 16px;font-size:11px}
 .inventory-dashboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 19px}
 .inventory-dashboard article{display:grid;gap:7px;padding:16px 18px;background:#10141c;border:1px solid var(--line);border-radius:4px}
