@@ -189,7 +189,7 @@
     $('#custom-whatsapp').href = `https://wa.me/${String(CONFIG.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(`${CONFIG.greeting || 'Olá!'} Tenho uma ideia para um projeto personalizado.`)}`;
     $('#custom-whatsapp').target = '_blank';
     $('#custom-whatsapp').rel = 'noopener noreferrer';
-    $('#wholesale-whatsapp').href = `https://wa.me/${String(CONFIG.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(`${CONFIG.greeting || 'Olá!'} Tenho interesse em comprar no atacado para revenda. Gostaria de consultar a disponibilidade e as condições para adquirir 10 ou mais unidades do mesmo produto com 35% de desconto.`)}`;
+    $('#wholesale-whatsapp').href = `https://wa.me/${String(CONFIG.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(`${CONFIG.greeting || 'Olá!'} Sou lojista/atacadista e tenho interesse em um pedido com mais de 10 peças (11 ou mais), podendo combinar diferentes produtos, com 30% de desconto sobre os preços unitários anunciados. Gostaria de consultar a disponibilidade, o prazo e os detalhes.`)}`;
     $('#wholesale-whatsapp').target = '_blank';
     $('#wholesale-whatsapp').rel = 'noopener noreferrer';
     try {

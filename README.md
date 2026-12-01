@@ -77,9 +77,9 @@ Limpar os dados do navegador pode apagar o livro local; mantenha cópias de back
 
  O cliente adiciona um ou mais itens, confere o resumo com miniaturas, informa nome, WhatsApp, cidade e observações, e envia a mensagem pré-preenchida pelo WhatsApp. Preço exibido é subtotal estimado; disponibilidade, personalização, entrega e pagamento são confirmados diretamente no atendimento. Não há pagamento ou checkout financeiro no site.
 
-### Campanha e compras para revenda
+### Condições para lojistas e atacadistas
 
-Os preços atuais do catálogo são promocionais em celebração ao lançamento do NicWill Lab 3D e à Black Friday; poderão ser atualizados futuramente. Para compras no atacado destinadas à revenda, a partir de 10 unidades do mesmo produto, aplica-se 35% de desconto sobre o preço unitário anunciado no catálogo. Disponibilidade, prazo e detalhes do pedido são confirmados pelo WhatsApp.
+Em pedidos com mais de 10 peças (11 ou mais), lojistas e atacadistas recebem 30% de desconto sobre os preços unitários anunciados no catálogo. É possível combinar diferentes produtos no mesmo pedido. O subtotal da sacola é uma estimativa pelos preços do catálogo; total com desconto, disponibilidade e prazo são confirmados pelo WhatsApp.
 
 ## Arquivos principais
 
