@@ -14,6 +14,26 @@
   const availabilityFor = product => product.availability || { status: 'check' };
   const availabilityText = product => window.NicWillInventory?.describe(availabilityFor(product)) || 'Consulte a disponibilidade pelo WhatsApp';
 
+  async function localAdminPreview(publishedProducts) {
+    if (!['127.0.0.1', 'localhost'].includes(window.location.hostname)) return publishedProducts;
+    try {
+      const response = await fetch('/api/local-state', { cache: 'no-store' });
+      if (!response.ok) return publishedProducts;
+      const record = await response.json();
+      const localState = record.state || {};
+      const draft = JSON.parse(localState['nilo3d-admin-draft-v1'] || 'null');
+      if (!Array.isArray(draft) || !draft.every(product => product && product.id && product.name)) return publishedProducts;
+      let products = window.NicWillInventory.mergePublishedProducts(draft, publishedProducts);
+      const preview = JSON.parse(localState['nilo3d-availability-preview-v1'] || '{}');
+      if (preview && typeof preview === 'object' && !Array.isArray(preview)) {
+        products = products.map(product => preview[product.id] ? { ...product, availability: preview[product.id] } : product);
+      }
+      return products;
+    } catch (error) {
+      return publishedProducts;
+    }
+  }
+
   function notify(message) {
     const toast = $('#toast');
     toast.textContent = message;
@@ -199,15 +219,7 @@
       if (!response.ok) throw new Error('Não foi possível carregar os produtos.');
       const data = await response.json();
       state.products = Array.isArray(data) ? data : data.products || [];
-      const publishedProducts = state.products;
-      try {
-        const draft = JSON.parse(localStorage.getItem('nilo3d-admin-draft-v1') || 'null');
-        if (Array.isArray(draft) && draft.every(product => product && product.id && product.name)) state.products = window.NicWillInventory.mergePublishedProducts(draft, publishedProducts);
-        const preview = JSON.parse(localStorage.getItem('nilo3d-availability-preview-v1') || '{}');
-        if (preview && typeof preview === 'object' && !Array.isArray(preview)) {
-          state.products = state.products.map(product => preview[product.id] ? { ...product, availability: preview[product.id] } : product);
-        }
-      } catch (error) { /* Continua usando o catálogo publicado se o rascunho local estiver inválido. */ }
+      state.products = await localAdminPreview(state.products);
       try {
         const response = await fetch('data/categories.json', { cache: 'no-cache' });
         if (response.ok) {

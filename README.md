@@ -13,11 +13,11 @@ O cabeçalho usa `docs/assets/logo.jpg` (~67 KB) e o ícone `docs/assets/favicon
 ## Começar agora
 
 1. Edite `docs/js/config.js` e confirme o nome e o WhatsApp do ateliê. O telefone deve estar no formato internacional, somente números — por exemplo, `55` + DDD + número.
-2. No computador do proprietário, dê dois cliques em `abrir-admin.bat`: o atalho inicia o servidor local com SQLite e abre o painel em `http://127.0.0.1:8000/admin.html`. O catálogo local fica em `http://127.0.0.1:8000/docs/`. Não abra o HTML do admin diretamente como arquivo; ele precisa do servidor local para buscar JSON e gravar no banco.
+2. No computador do proprietário, dê dois cliques em `abrir-admin.bat`: o atalho inicia o servidor local atualizado e abre o painel em `http://127.0.0.1:8000/admin.html`. Se informar que há um servidor antigo ou outra cópia ocupando a porta, feche o painel antigo e encerre somente o processo `local_admin_server.py` correspondente antes de tentar novamente. O catálogo local fica em `http://127.0.0.1:8000/docs/`. Não abra o HTML do admin diretamente como arquivo; ele precisa do servidor local para ler/gravar o banco.
 3. Revise conteúdo, estoque, aparência e fluxos no navegador antes de publicar.
 4. Quando a versão estiver aprovada, envie os arquivos públicos ao repositório GitHub correto, **sem `admin.html` nem `js/admin.js`**, e em **Settings → Pages** selecione **Deploy from a branch**, branch `main` e pasta `/docs`.
 
-Não é necessário publicar enquanto o catálogo ainda estiver em construção. Use sempre o mesmo endereço local (`127.0.0.1`): `localhost`, `127.0.0.1` e o domínio publicado têm armazenamentos de navegador separados.
+Não é necessário publicar enquanto o catálogo ainda estiver em construção. Use sempre `127.0.0.1` para a prévia administrativa local; o banco de dados não depende da origem do navegador.
 
 ## Gerenciar produtos
 
@@ -33,7 +33,15 @@ O painel também permite cadastrar categorias no botão ao lado do seletor; nome
 
 Ao movimentar consignações, escolha o parceiro no menu. Use **＋ Parceiro** para cadastrar um nome uma única vez; é possível renomear o cadastro e remover parceiros sem movimentos. Parceiros com histórico não podem ser removidos, para preservar os registros.
 
-Ao abrir, o painel busca o catálogo publicado no GitHub e restaura o rascunho do SQLite local. Se houver um rascunho antigo, mantém as edições locais e acrescenta produtos publicados que ainda faltarem nele. Produtos, categorias, estoque, parceiros e preferências do painel também são gravados em `nicwill-admin.sqlite3`, na raiz da pasta do projeto. O banco é local, fica fora do repositório e restaura os dados mesmo que o armazenamento do navegador seja limpo. Mantenha uma cópia de segurança do arquivo e use também **Backup do estoque**.
+O SQLite é a fonte de verdade do painel. Ao abrir, o servidor local restaura dele catálogo, categorias, estoque, parceiros e preferências; o navegador serve apenas como interface em memória. `localStorage` só pode ser lido uma vez para migrar um banco realmente vazio. Se o servidor/SQLite não estiver disponível, o painel bloqueia alterações e publicação.
+
+A prévia local do catálogo, quando aberto em `127.0.0.1`, lê o rascunho do SQLite. A página pública usa somente os arquivos JSON publicados; rascunhos antigos do navegador não alteram produtos ou preços que os clientes veem. A sacola do cliente pode ficar no armazenamento do navegador como conveniência, mas não representa um pedido enviado ou confirmado.
+
+No Windows, o banco ativo fica em `%LOCALAPPDATA%\NicWillLab3D\nicwill-admin.sqlite3`, fora da pasta do projeto e do OneDrive. Na primeira inicialização, se existir o banco legado na raiz do projeto, o servidor faz uma cópia consistente para esse local e preserva o arquivo antigo; só descarte a cópia antiga depois de confirmar a migração.
+
+O botão **Backup completo** grava uma cópia consistente do SQLite e um manifesto em `%LOCALAPPDATA%\NicWillLab3D\backups\`, além de baixar um JSON portátil que pode ser restaurado pelo painel. **Restaurar backup** cria outro backup antes de substituir o estado. Faça cópias adicionais em outro disco/local seguro; backups locais não protegem contra falha ou perda do computador. **Backup do estoque** continua disponível para exportar somente o livro de estoque e consignações.
+
+O painel registra revisões do estado, backups e tentativas/publicações no SQLite. Antes de publicar, exige que o rascunho esteja salvo, cria um backup e verifica se o catálogo remoto mudou desde a abertura. Se mudou, a publicação é bloqueada para reconciliação; não force uma publicação de uma aba antiga.
 
 ### Estoque, produção e vendas
 
@@ -48,18 +56,18 @@ Para consignação, registre o envio ao parceiro com o preço atacado acordado. 
 
 O cliente vê apenas **Pronta entrega**, **Sob encomenda** com a estimativa de produção em dias úteis, ou **Consulte a disponibilidade**. A entrega/retirada e a confirmação final continuam combinadas no WhatsApp.
 
-Depois de entrar em operação, registre cada movimento no painel e publique o catálogo para atualizar o status que os visitantes veem. A prévia local atualiza no mesmo navegador imediatamente; clientes em outros dispositivos só recebem o novo status após publicar.
+Depois de entrar em operação, registre cada movimento no painel. O estado local é salvo no SQLite; publique o catálogo para atualizar o status que os visitantes veem.
 
-O histórico de estoque, nomes de parceiros, vendas e repasses fica no SQLite local e não é enviado ao catálogo público. O JSON publicado contém somente o estado de disponibilidade e o prazo estimado de produção. O arquivo SQLite não é criptografado; proteja o acesso ao computador e guarde cópias fora do repositório público. Para uma cópia consistente, feche o painel antes de copiar o arquivo. Use também **Backup do estoque** regularmente. Não há sincronização simultânea desse histórico entre computadores.
+O histórico de estoque, nomes de parceiros, vendas e repasses fica no SQLite local e não é enviado ao catálogo público. O JSON publicado contém somente o estado de disponibilidade e o prazo estimado de produção. O banco não é criptografado nem sincronizado para edição simultânea entre computadores; proteja a conta do Windows e guarde cópias de backup em local seguro.
 
 ### Publicar direto no GitHub
 
 1. No GitHub, abra **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
 2. Limite o acesso somente ao repositório do catálogo e conceda apenas **Contents: Read and write**.
 3. No painel aberto localmente, confirme `usuario/repositorio` e branch (`main`, salvo se seu repositório usar outra), cole o token no campo protegido e clique em **Publicar catálogo agora**.
-4. O painel envia novas fotos com nomes únicos por conteúdo, depois atualiza `docs/data/categories.json` e salva `docs/data/products.json` por último. Se uma etapa falhar, o catálogo/produtos locais não ficam parcialmente substituídos; uploads de foto já concluídos podem sobrar sem referência e não alteram a página atual.
+4. O painel cria backup local, confere o conteúdo remoto contra a versão carregada, envia fotos com nomes únicos por conteúdo e atualiza os JSONs usando SHA condicional. Se o remoto tiver mudado, interrompe a publicação; não substitui automaticamente o catálogo por uma lista antiga.
 
-O token não é salvo em `localStorage`, no JSON nem nos arquivos do projeto; o campo é apagado após a tentativa. Use o menor escopo, não compartilhe o token e revogue-o no GitHub quando não for mais necessário. Os botões **Baixar catálogo** e **Baixar categorias** continuam disponíveis como alternativa manual; coloque cada arquivo em `docs/data/`.
+O token não é salvo no SQLite, no navegador, no JSON nem nos arquivos do projeto; o campo é apagado após a tentativa. Use o menor escopo, não compartilhe o token e revogue-o no GitHub quando não for mais necessário. Os botões **Baixar catálogo** e **Baixar categorias** continuam disponíveis como alternativa manual; coloque cada arquivo em `docs/data/`.
 
 As alterações não ficam visíveis aos clientes até serem publicadas. O painel não é servido pelo GitHub Pages. Se o repositório GitHub for público, os arquivos-fonte na raiz ainda podem ser vistos no próprio GitHub; não há senha/admin online nesta arquitetura.
 
