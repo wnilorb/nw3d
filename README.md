@@ -41,7 +41,7 @@ No Windows, o banco ativo fica em `%LOCALAPPDATA%\NicWillLab3D\nicwill-admin.sql
 
 O botão **Backup completo** grava uma cópia consistente do SQLite e um manifesto em `%LOCALAPPDATA%\NicWillLab3D\backups\`, além de baixar um JSON portátil que pode ser restaurado pelo painel. **Restaurar backup** cria outro backup antes de substituir o estado. Faça cópias adicionais em outro disco/local seguro; backups locais não protegem contra falha ou perda do computador. **Backup do estoque** continua disponível para exportar somente o livro de estoque e consignações.
 
-O painel registra revisões do estado, backups e tentativas/publicações no SQLite. Antes de publicar, exige que o rascunho esteja salvo, cria um backup e verifica se o catálogo remoto mudou desde a abertura. Se mudou, a publicação é bloqueada para reconciliação; não force uma publicação de uma aba antiga.
+O painel registra no SQLite horário, hash e chaves alteradas, além de backups e tentativas/publicações. Esse histórico de revisões é atualmente metadado; para restaurar valores anteriores, use um backup completo criado antes da alteração. Antes de publicar, exige que o rascunho esteja salvo, cria um backup e verifica se o catálogo remoto mudou desde a abertura. Se mudou, a publicação é bloqueada para reconciliação; não force uma publicação de uma aba antiga.
 
 ### Estoque, produção e vendas
 
