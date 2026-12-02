@@ -1,86 +1,5 @@
 [
   {
-    "id": "produto-mx52nsnt",
-    "name": "Presépio de Natal com Reis magos e animais",
-    "category": "Decoração",
-    "price": 65,
-    "description": "",
-    "badge": "",
-    "material": "PLA",
-    "dimensions": "",
-    "colors": [],
-    "careInstructions": "",
-    "tags": [],
-    "image": "assets/products/produto-mx52nsnt-12mmc8e-7b10139d716c1be48f171cd9.jpg",
-    "images": [
-      "assets/products/produto-mx52nsnt-12mmc8e-7b10139d716c1be48f171cd9.jpg"
-    ],
-    "videoUrl": "",
-    "active": true,
-    "availability": {
-      "status": "check",
-      "leadTimeMinDays": 3,
-      "leadTimeMaxDays": 5
-    }
-  },
-  {
-    "id": "produto-mx52m2pq",
-    "name": "Porta Terço Cruz",
-    "category": "Decoração",
-    "price": 37,
-    "description": "",
-    "badge": "",
-    "material": "PLA",
-    "dimensions": "",
-    "colors": [
-      "branco",
-      "marrom",
-      "vermelho",
-      "bege"
-    ],
-    "careInstructions": "",
-    "tags": [],
-    "image": "assets/products/produto-mx52m2pq-1713krn-c9f40c2c80e2be8db25fc13f.jpg",
-    "images": [
-      "assets/products/produto-mx52m2pq-1713krn-c9f40c2c80e2be8db25fc13f.jpg"
-    ],
-    "videoUrl": "",
-    "active": true,
-    "availability": {
-      "status": "check",
-      "leadTimeMinDays": 3,
-      "leadTimeMaxDays": 5
-    }
-  },
-  {
-    "id": "produto-mx52knws",
-    "name": "Porta Copo do Flamengo",
-    "category": "Organização",
-    "price": 18,
-    "description": "",
-    "badge": "",
-    "material": "PLA",
-    "dimensions": "",
-    "colors": [
-      "preto",
-      "branco",
-      "vermelho"
-    ],
-    "careInstructions": "",
-    "tags": [],
-    "image": "assets/products/produto-mx52knws-4c7hu4-077fd3798e174fc44d39ce95.jpg",
-    "images": [
-      "assets/products/produto-mx52knws-4c7hu4-077fd3798e174fc44d39ce95.jpg"
-    ],
-    "videoUrl": "",
-    "active": true,
-    "availability": {
-      "status": "check",
-      "leadTimeMinDays": 3,
-      "leadTimeMaxDays": 5
-    }
-  },
-  {
     "id": "produto-mwcz8hy8",
     "name": "Dino Carnivoro mini",
     "category": "Articulado Colorido",
@@ -1237,7 +1156,7 @@
   },
   {
     "id": "produto-mwvefwoa",
-    "name": "Jesus porta terço",
+    "name": "Porta Terço Jesus",
     "category": "Decoração",
     "price": 37,
     "description": "Lindo porta terço de Jesus",
@@ -1249,9 +1168,9 @@
     ],
     "careInstructions": "",
     "tags": [],
-    "image": "assets/products/produto-mwvefwoa-c4t5cj-8284b0d517c1b1624ea7cf8a.jpg",
+    "image": "assets/products/produto-mwvefwoa-c4t5cj-00aac1b3da41a62ae3f27de1.jpg",
     "images": [
-      "assets/products/produto-mwvefwoa-c4t5cj-8284b0d517c1b1624ea7cf8a.jpg"
+      "assets/products/produto-mwvefwoa-c4t5cj-00aac1b3da41a62ae3f27de1.jpg"
     ],
     "videoUrl": "",
     "active": true,
